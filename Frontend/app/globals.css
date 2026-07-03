@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+* {
+  border-color: rgba(95, 191, 115, 0.12);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  @apply bg-parchment text-ink antialiased;
+  @apply dark:bg-ink dark:text-parchment;
+  font-feature-settings: "cv11", "ss01";
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+::selection {
+  background: rgba(95, 191, 115, 0.35);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(95, 191, 115, 0.25);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(95, 191, 115, 0.45);
+  background-clip: content-box;
+}
+
+/* Visible keyboard focus, always */
+:focus-visible {
+  outline: 2px solid #5fbf73;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@layer components {
+  .glass-panel {
+    @apply relative overflow-hidden rounded-4xl border border-white/40 bg-white/60 shadow-glass backdrop-blur-2xl;
+    @apply dark:border-white/[0.08] dark:bg-ink-3/60;
+  }
+
+  .glass-surface {
+    @apply relative overflow-hidden rounded-2xl border border-white/50 bg-white/50 shadow-glass-sm backdrop-blur-xl;
+    @apply dark:border-white/[0.07] dark:bg-ink-2/50;
+  }
+
+  .field-lines {
+    background-image: repeating-linear-gradient(
+      180deg,
+      currentColor,
+      currentColor 1px,
+      transparent 1px,
+      transparent 40px
+    );
+  }
+
+  .contour-bg {
+    background-image:
+      radial-gradient(circle at 15% 25%, rgba(95, 191, 115, 0.14), transparent 42%),
+      radial-gradient(circle at 85% 15%, rgba(227, 179, 65, 0.10), transparent 38%),
+      radial-gradient(circle at 50% 100%, rgba(95, 191, 115, 0.08), transparent 55%);
+  }
+
+  .text-gradient-crop {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(100deg, #295f36 0%, #5fbf73 45%, #c99524 100%);
+  }
+
+  .dark .text-gradient-crop {
+    background-image: linear-gradient(100deg, #7fd494 0%, #5fbf73 45%, #e3b341 100%);
+  }
+
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-xl bg-chlorophyll-500 px-6 py-3 font-sans text-sm font-semibold text-white transition-all duration-200;
+    @apply hover:bg-chlorophyll-600 active:scale-[0.98];
+    @apply disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-chlorophyll-500;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.25) inset, 0 8px 20px -6px rgba(70,158,90,0.55);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-ink/10 bg-white/40 px-4 py-2.5 font-sans text-sm font-medium text-ink/80 backdrop-blur-md transition-colors duration-200 hover:bg-white/70;
+    @apply dark:border-white/10 dark:bg-white/5 dark:text-parchment/80 dark:hover:bg-white/10;
+  }
+
+  .label-eyebrow {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-chlorophyll-600 dark:text-chlorophyll-300;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
